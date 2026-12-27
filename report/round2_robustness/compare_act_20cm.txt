@@ -1,0 +1,90 @@
+Store   : stores/cup_stacking_sm_v2
+Spec    : object_pose
+Rollout : act_seed42_20cm  (my_evals/cup_stacking_beyond_eval.py, seed 42)
+Runs    : 100 finished, 44 succeeded
+
+[blue_cup] your area x=8.750..9.050 y=6.330..6.630, cell 0.05 x 0.05, 6x6 cells, >= 5 episodes each
+  40 run(s) started outside your area, in 22 cell(s) of the same size
+  covered: 28/50 sampled cells, 60/100 runs (60%)
+  success: 36/60 covered vs 8/40 not covered
+
+[pink_cup] your area x=8.950..9.250 y=6.330..6.630, cell 0.05 x 0.05, 6x6 cells, >= 5 episodes each
+  43 run(s) started outside your area, in 22 cell(s) of the same size
+  covered: 29/51 sampled cells, 57/100 runs (57%)
+  success: 26/57 covered vs 18/43 not covered
+
+In distribution (covered on every axis: object_pose): 34/100 runs (34%)
+  success 25/34 in distribution vs 19/66 outside
+
+Rollout runs started outside your area. Grow it by whole cells (same cell size), then record there:
+  blue_cup: area x=[8.750, 9.050] y=[6.330, 6.630] -> areaXMin 8.7 ; areaXMax 9.1 ; areaYMin 6.28 ; areaYMax 6.68 ; numCellW 8 ; numCellH 8
+  pink_cup: area x=[8.950, 9.250] y=[6.330, 6.630] -> areaXMin 8.9 ; areaXMax 9.3 ; areaYMin 6.28 ; areaYMax 6.68 ; numCellW 8 ; numCellH 8
+
+WARNING   The rollout's checkpoint was trained on 'Abner0501/cup_stacking_sm_v2', not on /workspace/physical-ai26-final-project/datasets/b_local/cup_stacking_sm_v2; the comparison describes a dataset the policy did not learn from  [checkpoints/experiments/E6_act_v2_aug_offline]
+WARNING   'blue_cup': 22 of 50 sampled cell(s) are not covered by the dataset (40 run(s), 32 failed)  [blue_cup/cell/(-1, -1), blue_cup/cell/(0, -1), blue_cup/cell/(1, -1) (+19 more)]
+WARNING   'pink_cup': 22 of 51 sampled cell(s) are not covered by the dataset (43 run(s), 25 failed)  [pink_cup/cell/(-1, -1), pink_cup/cell/(2, -1), pink_cup/cell/(3, -1) (+19 more)]
+
+RESULT: the dataset does NOT cover every rollout run; see above
+
+================================================================================
+
+Store   : stores/cup_stacking_sm_v2
+Spec    : image_augmentation
+Rollout : act_seed42_20cm  (my_evals/cup_stacking_beyond_eval.py, seed 42)
+Runs    : 100 finished, 44 succeeded
+
+[rect_light] intensity=2000..9000  temperature=2700..7000 K, 7x4 cells, >= 5 episodes each
+  covered: 100/100 runs (100%)
+  success: 44/100 covered vs 0/0 not covered
+
+In distribution (covered on every axis: image_augmentation): 100/100 runs (100%)
+  success 44/100 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'Abner0501/cup_stacking_sm_v2', not on /workspace/physical-ai26-final-project/datasets/b_local/cup_stacking_sm_v2; the comparison describes a dataset the policy did not learn from  [checkpoints/experiments/E6_act_v2_aug_offline]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+Store   : stores/cup_stacking_sm_v2
+Spec    : object_property
+Rollout : act_seed42_20cm  (my_evals/cup_stacking_beyond_eval.py, seed 42)
+Runs    : 100 finished, 44 succeeded
+
+[blue_cup] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "blue cup" (name)              439 / 20   seen    22/46
+  "blue object" (color)           23 / 20   seen    22/54
+  (unrecognized)                            -       0/0
+  covered: 100/100 runs (100%)
+  success: 44/100 seen vs 0/0 unseen or unrecognized references
+
+[pink_cup] per reference: dataset episodes / needed, seen or unseen, rollout successes / runs
+  "pink cup" (name)              439 / 20   seen    22/46
+  "pink object" (color)           23 / 20   seen    22/54
+  (unrecognized)                            -       0/0
+  covered: 100/100 runs (100%)
+  success: 44/100 seen vs 0/0 unseen or unrecognized references
+
+In distribution (covered on every axis: object_property): 100/100 runs (100%)
+  success 44/100 in distribution vs 0/0 outside
+
+WARNING   The rollout's checkpoint was trained on 'Abner0501/cup_stacking_sm_v2', not on /workspace/physical-ai26-final-project/datasets/b_local/cup_stacking_sm_v2; the comparison describes a dataset the policy did not learn from  [checkpoints/experiments/E6_act_v2_aug_offline]
+
+RESULT: the dataset covers every rollout run
+
+================================================================================
+
+COMBINED (all spec files together)
+Rollout : act_seed42_20cm
+Specs   : object_pose, image_augmentation, object_property
+
+In distribution on every axis (object_pose, image_augmentation, object_property): 34/100 runs (34%)
+  success 25/34 in distribution vs 19/66 outside
+
+RESULT: the dataset does NOT cover every rollout run on every axis
+
+Findings written to stores/cup_stacking_sm_v2/findings/
+Figures written to stores/cup_stacking_sm_v2/figures/compare/ (3):
+  stores/cup_stacking_sm_v2/figures/compare/object_pose__act_seed42_20cm__blue_cup.png
+  stores/cup_stacking_sm_v2/figures/compare/object_pose__act_seed42_20cm__pink_cup.png
+  stores/cup_stacking_sm_v2/figures/compare/image_augmentation__act_seed42_20cm__rect_light.png
